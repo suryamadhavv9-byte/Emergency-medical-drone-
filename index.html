@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Medical Drone</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Welcome Screen -->
+  <div id="welcome-screen" class="screen active">
+    <h1 class="header">Emergency Medical Drone</h1>
+    <input type="tel" id="mobileNumber" placeholder="Enter Mobile Number">
+    <button onclick="sendOTP()">Send OTP</button>
+    <p class="info">An OTP will be sent for verification through SMS.</p>
+    <input type="text" id="otpInput" placeholder="Enter OTP" style="display:none;">
+    <button id="verifyOtpBtn" style="display:none;" onclick="verifyOTP()">Verify OTP</button>
+  </div>
+
+  <!-- User Type Selection -->
+  <div id="user-type-screen" class="screen">
+    <h1 class="header">Emergency Medical Drone</h1>
+    <button onclick="selectUser('patient')">Patient</button>
+    <button onclick="selectUser('family')">Family</button>
+  </div>
+
+  <!-- Patient View -->
+  <div id="patient-screen" class="screen">
+    <h1 class="header">Emergency Medical Drone</h1>
+    <button id="emergencyBtn" class="emergency-btn" onclick="sendEmergency()">EMERGENCY</button>
+    <p class="warning-text">Press only in emergency</p>
+    <div class="add-family">
+      <input type="tel" id="familyNumber" placeholder="Enter Family Member Number">
+      <input type="text" id="familyName" placeholder="Enter Family Member Name">
+      <button onclick="addFamily()">Add Family Member</button>
+      <ul id="familyList"></ul>
+    </div>
+  </div>
+
+  <!-- Family View (Verification) -->
+  <div id="family-verification-screen" class="screen">
+    <h1 class="header">Emergency Medical Drone</h1>
+    <input type="tel" id="patientNumber" placeholder="Enter Patient Mobile Number">
+    <button onclick="verifyPatient()">Verify</button>
+  </div>
+
+  <!-- Family Dashboard -->
+  <div id="family-dashboard" class="screen">
+    <h1 class="header">Emergency Medical Drone</h1>
+    <div id="alertSection"></div>
+    <div id="locationSection">
+      <p><strong>Patient Live Location:</strong></p>
+      <div id="map-placeholder">[Map Placeholder]</div>
+    </div>
+    <button onclick="startVideoCall()">Connect (Video Call)</button>
+  </div>
+
+  <!-- Video Call Screen -->
+  <div id="video-call-screen" class="screen">
+    <h1 class="header">Emergency Medical Drone</h1>
+    <div id="video-container">
+      <p id="video-text">Video Call Active</p>
+    </div>
+    <button onclick="stopVideoCall()">Stop</button>
+  </div>
+
+  <audio id="alertSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
